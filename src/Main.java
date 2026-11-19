@@ -3,7 +3,12 @@ public class Main {
         try {
             if (args.length != 1) throw new IllegalArgumentException("Usage: ./run.sh <config.csv>");
             Config config = new Config(args[0]);
-            config.values.forEach((key, value) -> System.out.println(key + "=" + value));
+            MavenRepository repository = new MavenRepository(config.values.get("repository"));
+            String packageName = config.values.get("package");
+            String version = config.values.get("version");
+            for (String dependency : repository.dependencies(packageName, version)) {
+                System.out.println(dependency);
+            }
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());
             System.exit(1);
